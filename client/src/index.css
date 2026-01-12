@@ -1,0 +1,753 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 모바일 전용 고정 화면 설정 - 일시적으로 비활성화 */
+/* html {
+  overflow-x: hidden !important;
+  width: 100% !important;
+}
+
+body {
+  width: 375px !important;
+  max-width: 375px !important;
+  min-width: 375px !important;
+  margin: 0 auto !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+  background: #f9fafb !important;
+}
+
+#root {
+  width: 375px !important;
+  max-width: 375px !important;
+  min-width: 375px !important;
+  margin: 0 auto !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+}
+
+@media screen and (min-width: 376px) {
+  body, #root {
+    width: 375px !important;
+    max-width: 375px !important;
+    min-width: 375px !important;
+    margin: 0 auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+.mobile-page-container {
+  width: 375px !important;
+  max-width: 375px !important;
+  min-width: 375px !important;
+  margin: 0 auto !important;
+  overflow-x: hidden !important;
+  position: relative !important;
+} */
+
+/* 임시 일반 반응형 설정 */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background: #f9fafb;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 메인 콘텐츠 영역 고정 */
+.mobile-content {
+  width: 100% !important;
+  max-width: 375px !important;
+  overflow-x: hidden !important;
+}
+
+/* 가로모드에서도 375px 유지 */
+@media screen and (orientation: landscape) {
+  body, #root {
+    width: 375px !important;
+    max-width: 375px !important;
+    min-width: 375px !important;
+    margin: 0 auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* 태블릿/데스크톱에서도 375px 강제 */
+@media screen and (min-width: 768px) {
+  body, #root {
+    width: 375px !important;
+    max-width: 375px !important;
+    min-width: 375px !important;
+    margin: 0 auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* 모든 페이지 컨테이너에 375px 강제 적용 */
+* {
+  box-sizing: border-box;
+}
+
+/* 모든 메인 컨테이너와 페이지 래퍼에 375px 강제 */
+.min-h-screen, 
+[class*="min-h-screen"],
+main,
+.main,
+[class*="container"],
+[class*="wrapper"],
+.page-container,
+.content-wrapper {
+  width: 375px !important;
+  max-width: 375px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* 모든 환경에서 375px 강제 - 최우선 */
+@media screen {
+  body, #root, 
+  .min-h-screen, 
+  [class*="min-h-screen"],
+  main,
+  .main {
+    width: 375px !important;
+    max-width: 375px !important;
+    min-width: 375px !important;
+    margin: 0 auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* 휴대폰 가로/세로 화면 최적화 */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+  /* 가로 모드에서 헤더 높이 축소 */
+  .mobile-header {
+    height: 3rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+  
+  /* 가로 모드에서 하단 네비게이션 높이 축소 */
+  .mobile-bottom-nav {
+    height: 3rem !important;
+    padding: 0.25rem 0 !important;
+  }
+  
+  /* 가로 모드에서 컨텐츠 영역 조정 */
+  .mobile-content {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+  
+  /* 가로 모드에서 카드 간격 줄이기 */
+  .mobile-card-grid {
+    gap: 0.5rem !important;
+  }
+  
+  /* 가로 모드에서 맵 크기 축소 */
+  .mobile-map-landscape {
+    height: 8rem !important;
+  }
+  
+  /* 가로 모드에서 섹션 제목 크기 축소 */
+  .mobile-section-title {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  
+  /* 가로 모드에서 검색바 높이 축소 */
+  .mobile-search-bar {
+    height: 2.5rem !important;
+  }
+}
+
+@media screen and (orientation: portrait) and (max-width: 480px) {
+  /* 세로 모드에서 터치 영역 최적화 */
+  .mobile-touch-target {
+    min-height: 44px !important;
+    min-width: 44px !important;
+  }
+  
+  /* 세로 모드에서 텍스트 크기 조정 */
+  .mobile-text-responsive {
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+  }
+  
+  /* 세로 모드에서 카드 최적화 */
+  .mobile-card-portrait {
+    min-height: 120px;
+  }
+  
+  /* 세로 모드에서 버튼 크기 최적화 */
+  .mobile-button-portrait {
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* 공통 모바일 최적화 */
+@media screen and (max-width: 768px) {
+  /* 모든 모바일에서 스크롤 최적화 */
+  .mobile-scroll-smooth {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  
+  /* 모바일에서 이미지 최적화 */
+  .mobile-image-responsive {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  
+  /* 모바일에서 그리드 최적화 */
+  .mobile-grid-responsive {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  
+  /* 모바일에서 폼 최적화 */
+  .mobile-form-responsive input,
+  .mobile-form-responsive textarea,
+  .mobile-form-responsive select {
+    font-size: 16px; /* iOS 줌 방지 */
+    min-height: 44px;
+  }
+}
+
+/* PWA 및 하이브리드 앱 전용 스타일 */
+@layer base {
+  /* 스탠드얼론 모드 최적화 */
+  .standalone-mode {
+    /* 상태 표시줄 영역 고려 */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  
+  /* iOS PWA 모드 최적화 */
+  .ios-pwa-mode {
+    /* iOS에서 상태 표시줄 겹침 방지 */
+    padding-top: max(env(safe-area-inset-top), 20px);
+  }
+  
+  /* 오프라인 상태 표시 */
+  .offline-indicator {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #f59e0b;
+    color: white;
+    text-align: center;
+    padding: 8px;
+    font-size: 14px;
+    z-index: 9999;
+    animation: slideDown 0.3s ease-out;
+  }
+  
+  @keyframes slideDown {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  
+  /* 터치 피드백 향상 */
+  .touch-feedback {
+    -webkit-tap-highlight-color: rgba(59, 130, 246, 0.2);
+    transition: transform 0.1s ease;
+  }
+  
+  .touch-feedback:active {
+    transform: scale(0.98);
+  }
+  
+  /* 스크롤 개선 */
+  .smooth-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* PWA 설치 버튼 스타일 */
+  .pwa-install-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    z-index: 9998;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    animation: pulseInstall 2s infinite;
+  }
+  
+  .pwa-install-button:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+  }
+  
+  @keyframes pulseInstall {
+    0%, 100% {
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    50% {
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5);
+    }
+  }
+  
+  /* 알림 권한 배너 */
+  .notification-banner {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    animation: slideInFromTop 0.5s ease-out;
+  }
+  
+  @keyframes slideInFromTop {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* 모바일 최적화 */
+  @media (max-width: 480px) {
+    .standalone-mode {
+      font-size: 14px;
+    }
+    
+    .pwa-install-button {
+      bottom: 80px; /* 하단 네비게이션 고려 */
+      right: 16px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    
+    /* PWA 상태 배너 모바일 최적화 */
+    .pwa-status-container {
+      margin: 0;
+      padding: 0 8px;
+    }
+    
+    .pwa-status-container .alert {
+      margin: 4px 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    
+    .pwa-status-container .alert-description {
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    
+    .pwa-status-container button {
+      height: 28px;
+      padding: 0 12px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+  }
+  
+  /* 전체 앱 컨테이너 최적화 */
+  .app-container {
+    max-width: 100vw;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    min-height: 100vh;
+    background: #f9fafb;
+  }
+  
+  /* 상단 영역 최적화 */
+  .app-header-zone {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: white;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  
+  /* 뷰포트 일관성을 위한 설정 */
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+  }
+  
+  /* 모든 환경에서 일관된 레이아웃 */
+  @media screen and (max-width: 768px) {
+    .app-container {
+      max-width: 100vw;
+      width: 100vw;
+    }
+  }
+  
+  /* 모바일 우선 레이아웃 */
+  @media screen and (max-width: 479px) {
+    .app-container {
+      max-width: 100vw;
+      width: 100vw;
+      margin: 0;
+      box-shadow: none;
+      border: none;
+    }
+  }
+  
+  /* 데스크톱에서 모바일 시뮬레이션 */
+  @media screen and (min-width: 480px) {
+    .app-container {
+      max-width: 480px;
+      width: 480px;
+      margin: 0 auto;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      border-left: 1px solid #e5e7eb;
+      border-right: 1px solid #e5e7eb;
+    }
+  }
+  
+  /* iframe 환경 감지 및 일관성 보장 */
+  @supports (display: flex) {
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+    }
+  }
+  
+  /* iframe 모드에서 일관된 레이아웃 */
+  .iframe-mode .app-container {
+    max-width: 480px;
+    width: 480px;
+    margin: 0 auto;
+    box-shadow: none;
+    border: none;
+  }
+  
+  /* 새 탭 모드에서 일관된 레이아웃 */
+  .standalone-tab .app-container {
+    max-width: 480px;
+    width: 480px;
+    margin: 0 auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    border-left: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+  }
+  
+  /* 모바일 기기에서는 항상 전체 너비 */
+  @media screen and (max-width: 479px) {
+    .iframe-mode .app-container,
+    .standalone-tab .app-container {
+      max-width: 100vw;
+      width: 100vw;
+      margin: 0;
+      box-shadow: none;
+      border: none;
+    }
+  }
+  
+  /* 웹 앱 전용 최적화 */
+  .web-app-mode {
+    overflow-x: hidden;
+  }
+  
+  .web-app-mode .app-container {
+    background: #f9fafb;
+    position: relative;
+  }
+  
+  /* 다크 모드 PWA 스타일 */
+  @media (prefers-color-scheme: dark) {
+    .offline-indicator {
+      background: #dc2626;
+    }
+    
+    .pwa-install-button {
+      background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+    }
+    
+    .pwa-install-button:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    }
+  }
+  
+  /* 포커스 링 제거 (PWA에서 불필요) */
+  .standalone-mode *:focus {
+    outline: none;
+  }
+  
+  /* 선택 비활성화 (앱과 같은 느낌) */
+  .standalone-mode * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+  
+  /* 입력 필드는 선택 가능 */
+  .standalone-mode input,
+  .standalone-mode textarea,
+  .standalone-mode [contenteditable] {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+  }
+}
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 20 14.3% 4.1%;
+  --muted: 60 4.8% 95.9%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 14.3% 4.1%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 14.3% 4.1%;
+  --border: 20 5.9% 90%;
+  --input: 20 5.9% 90%;
+  --primary: 346 83% 60%; /* #FF3366 */
+  --primary-foreground: 211 100% 99%;
+  --secondary: 349 100% 74%; /* #FF6B8B */
+  --secondary-foreground: 24 9.8% 10%;
+  --accent: 51 100% 50%; /* #FFD700 */
+  --accent-foreground: 24 9.8% 10%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 60 9.1% 97.8%;
+  --ring: 20 14.3% 4.1%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 346 83% 60%;
+  --primary-foreground: 211 100% 99%;
+  --secondary: 349 100% 74%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 51 100% 50%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 240 4.9% 83.9%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    @apply font-sans antialiased bg-neutral-50 text-foreground;
+    font-family: 'Noto Sans KR', sans-serif;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Mobile optimizations */
+  * {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+
+  input, textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+  }
+
+  /* Safe area for notched devices */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* 하이브리드 앱 추가 최적화 */
+  /* 터치 스크롤 부드럽게 */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 스크롤바 완전히 숨기기 (모바일 앱처럼) */
+  ::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* 모든 브라우저에서 스크롤바 숨기기 */
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* 풀 스크린 standalone 모드 최적화 */
+  @media (display-mode: standalone) {
+    body {
+      background: #ffffff;
+      user-select: none;
+    }
+  }
+
+  /* iOS 사파리 상태바 영역 최적화 */
+  @supports (padding-top: env(safe-area-inset-top)) {
+    .ios-safe-top {
+      padding-top: calc(env(safe-area-inset-top) + 10px);
+    }
+    
+    .ios-safe-bottom {
+      padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
+    }
+  }
+
+  /* 하이브리드 앱 전용 애니메이션 */
+  .hybrid-fade-in {
+    animation: hybridFadeIn 0.3s ease-out;
+  }
+
+  @keyframes hybridFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 모바일 화면 크기 완전 고정 */
+  html, body, #root {
+    width: 375px !important;
+    max-width: 375px !important;
+    min-width: 375px !important;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  /* 하이브리드 앱 전용 스타일 */
+  @media (hover: none) and (pointer: coarse) {
+    /* 모바일 터치 디바이스 전용 최적화 */
+    * {
+      cursor: default;
+    }
+    
+    button, a, [role="button"] {
+      cursor: pointer;
+    }
+  }
+
+  /* Touch-friendly buttons */
+  button, a {
+    touch-action: manipulation;
+  }
+
+  /* Prevent zoom on input focus for mobile */
+  @media screen and (max-width: 768px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Active state feedback for mobile */
+  .active\:scale-95:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease-in-out;
+  }
+
+  /* Prevent zoom on input focus */
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  /* Smooth scrolling */
+  * {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.category-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-indicator {
+  transition: all 0.3s ease;
+}
+
+.carousel-indicator.active {
+  background-color: hsl(var(--primary));
+  width: 20px;
+}
